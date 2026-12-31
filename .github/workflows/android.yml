@@ -1,0 +1,41 @@
+name: Signed Android release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['AndroidManifest.xml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify update certificate
+        env:
+          KEY: ${{ secrets.AFTERNINE_KEYSTORE }}
+          KSPASS: ${{ secrets.AFTERNINE_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          export KS="$RUNNER_TEMP/after.p12"
+          trap 'rm -f "$KS"' EXIT
+          printf %s "$KEY" | base64 -d > "$KS"
+          unset KEY
+          export BT="$ANDROID_HOME/build-tools/35.0.0" JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          bash build.sh
+          "$BT/apksigner" verify --print-certs out/release.apk | grep -F 'certificate SHA-256 digest: 2329eab09af10f8c74fe154829c1f3e86ea3f76e5357507a72b42e96ae25116d'
+          cd out
+          sha256sum release.apk > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/.*android:versionName="\([0-9.]*\)".*/\1/p' AndroidManifest.xml)
+          test -n "$version"
+          gh release create "v$version" out/release.apk out/SHA256SUMS --target "$GITHUB_SHA" --title "AfterNine $version" --notes-file RELEASE.md
