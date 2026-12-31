@@ -1,0 +1,18 @@
+nav{padding:10px 20px 14px}nav button:last-child{order:-1}
+#discover{width:100%;background:#202026;border:1px solid #303038;border-radius:14px;color:#fff;font-size:16px;padding:13px 15px}
+.strip{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:14px 0}
+.strip button{padding:10px 14px;white-space:nowrap}
+.banner{padding:22px;display:flex;min-height:288px;flex-direction:column;justify-content:flex-end;border-radius:20px;background:linear-gradient(180deg,#10101500 15%,#0e0c12ef 99%),url(general.jpg) center/cover;border:1px solid #ffffff22}
+.banner h1{font-size:40px}.banner .play{align-self:start}.banner p{margin-bottom:12px}
+.rail{display:flex;overflow-x:auto;gap:12px;scrollbar-width:none;scroll-snap-type:x proximity}.tile{width:166px;flex:none;scroll-snap-align:start;text-align:left;align-self:flex-start}.tile strong{display:block;margin:8px 0 4px}.tile span,.entry span{color:#b4b4c4;font-size:12px;line-height:1.5;display:block}
+.tile img,.entry img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#25242b;display:block}
+.entry{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #ffffff18}
+.entry img{width:91px;height:62px}.entry a,.entry button:first-child,.entry button.item{flex:1;color:white;text-align:left;text-decoration:none;overflow-wrap:anywhere}.entry strong{display:block;margin-bottom:4px}.entry .mark{flex:none;font-size:22px;width:38px;height:44px;color:#ff9074}
+.entry .symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#2e2530;color:#ffb496;font-weight:bold}
+#watch a{padding:12px;color:#ff9476}#watch iframe{width:100%;height:max(204px,32vh);border:0;margin:auto 0}#watch .notice{padding:10px 20px;font-size:13px}
+select{background:#29292e;color:#eee;border:none;padding:10px;border-radius:12px;max-width:62%}
+#results .line h2{margin:20px 0 14px}#more{margin-top:20px}.fine{font-size:12px;color:#b4b4c4;margin-top:18px}
+@media(min-width:800px){body:has(#discover),body:has(#discover) nav{max-width:940px}.banner{height:355px}.tile{width:208px}#watch{max-width:940px}#watch iframe{height:60vh}}
+.strip{flex-wrap:wrap;gap:6px}.strip .pill{padding:10px 12px;flex:auto}
+.tile img,.entry img{background:linear-gradient(135deg,#3a2945,#42241c)}
+.tile:nth-child(even) img{background:linear-gradient(130deg,#254961,#1e2235)}

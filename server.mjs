@@ -1,12 +1,12 @@
 // Optional independent media origin. Same directory as the public static deployment.
 import { createServer } from 'node:http';
 import { statSync, createReadStream } from 'node:fs';
-const mime={html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',png:'image/png',mp4:'video/mp4'};
+const mime={svg:'image/svg+xml',css:'text/css',jpg:'image/jpeg',html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',png:'image/png',mp4:'video/mp4'};
 createServer((req,res)=>{
  const end=code=>{res.writeHead(code);res.end()};
  if(!['GET','HEAD'].includes(req.method))return end(405);
  const path=req.url.split('?')[0]||'/';
- if(!/^\/(index\.html|films\.js|catalog\.json|p\d+\.png|media\/e\d+\.mp4)?$/.test(path))return end(404);
+ if(!/^\/(poster\.svg|index\.html|(films|world|catalog)\.js|world\.css|general\.jpg|catalog\.json|p\d+\.png|media\/e\d+\.mp4)?$/.test(path))return end(404);
  const file='docs'+(path==='/'?'/index.html':path);
  const size=statSync(file,{throwIfNoEntry:false})?.size;
  if(!size)return end(404);
